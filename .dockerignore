@@ -1,0 +1,39 @@
+# Git
+.git
+.gitignore
+
+# Documentation (not needed in image)
+docs/
+README.md
+
+# Build artifacts
+build_*
+*.tar.xz
+*.txz
+
+# Node modules
+node_modules/
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local data (for testing)
+data/
+config/
+
+# Secrets
+*.key
+*.pem
+secrets/

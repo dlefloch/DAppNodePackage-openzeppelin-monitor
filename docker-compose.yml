@@ -1,0 +1,78 @@
+version: "3.5"
+
+services:
+  openzeppelin-monitor:
+    build:
+      context: .
+      args:
+        MONITOR_VERSION: "v1.1.0"
+    image: openzeppelin-monitor.dnp.dappnode.eth:1.1.0
+    container_name: openzeppelin-monitor.openzeppelin-monitor.dappnode.eth
+    restart: unless-stopped
+
+    volumes:
+      - monitor_data:/app/data
+      - monitor_config:/app/config
+      - monitor_logs:/app/logs
+
+    # Note: DAppNode services communicate via DNS, not host ports
+    # Port mapping is defined in docker-compose.local.yml for local testing
+    # DMS will scrape metrics via the service DNS name
+
+    environment:
+      # RPC Configuration
+      RPC_ENDPOINT_1: "http://geth.dappnode:8545"
+      RPC_ENDPOINT_2: ""
+
+      # Logging
+      RUST_LOG: "info"
+      LOG_MODE: "stdout"
+
+      # Advanced Options
+      EXTRA_OPTS: ""
+
+      # Notification Channels - Slack
+      ENABLE_SLACK: "false"
+      SLACK_WEBHOOK_URL: ""
+
+      # Notification Channels - Discord
+      ENABLE_DISCORD: "false"
+      DISCORD_WEBHOOK_URL: ""
+
+      # Notification Channels - Telegram
+      ENABLE_TELEGRAM: "false"
+      TELEGRAM_BOT_TOKEN: ""
+      TELEGRAM_CHAT_ID: ""
+
+      # Notification Channels - Email
+      ENABLE_EMAIL: "false"
+      EMAIL_SMTP_HOST: ""
+      EMAIL_SMTP_PORT: "587"
+      EMAIL_SMTP_USERNAME: ""
+      EMAIL_SMTP_PASSWORD: ""
+      EMAIL_FROM: ""
+      EMAIL_TO: ""
+
+    ulimits:
+      nofile:
+        soft: 4096
+        hard: 8192
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/metrics"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+    networks:
+      - dncore_network
+
+volumes:
+  monitor_data: {}
+  monitor_config: {}
+  monitor_logs: {}
+
+networks:
+  dncore_network:
+    external: true

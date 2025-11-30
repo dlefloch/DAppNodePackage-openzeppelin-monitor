@@ -1,0 +1,209 @@
+version: "2"
+fields:
+  # ====================================
+  # RPC Endpoint Configuration
+  # ====================================
+  - id: rpc_endpoint_1
+    target:
+      type: environment
+      name: RPC_ENDPOINT_1
+      service: openzeppelin-monitor
+    title: Primary RPC Endpoint
+    description: >-
+      Ethereum Mainnet RPC endpoint. Leave default to auto-discover local DAppNode execution client (Geth, Erigon, Nethermind, Besu).
+    default: "http://geth.dappnode:8545"
+    required: true
+    pattern: "^http[s]?://.+"
+    patternErrorMessage: "Must be a valid HTTP or HTTPS URL"
+
+  - id: rpc_endpoint_2
+    target:
+      type: environment
+      name: RPC_ENDPOINT_2
+      service: openzeppelin-monitor
+    title: Backup RPC Endpoint (Optional)
+    description: >-
+      Secondary RPC endpoint for redundancy. Leave empty if not needed.
+    required: false
+    pattern: "^(http[s]?://.+)?$"
+    patternErrorMessage: "Must be a valid HTTP or HTTPS URL or empty"
+
+  # ====================================
+  # Notification Channels - Slack
+  # ====================================
+  - id: enable_slack
+    target:
+      type: environment
+      name: ENABLE_SLACK
+      service: openzeppelin-monitor
+    title: Enable Slack Notifications
+    description: Enable notifications via Slack webhooks
+    enum:
+      - "true"
+      - "false"
+    default: "false"
+
+  - id: slack_webhook_url
+    target:
+      type: environment
+      name: SLACK_WEBHOOK_URL
+      service: openzeppelin-monitor
+    title: Slack Webhook URL
+    description: >-
+      Slack incoming webhook URL. Get this from your Slack workspace settings under "Incoming Webhooks".
+      Example: https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXX
+    required: false
+    pattern: "^(https://hooks\\.slack\\.com/services/.+)?$"
+    patternErrorMessage: "Must be a valid Slack webhook URL starting with https://hooks.slack.com/services/"
+
+  # ====================================
+  # Notification Channels - Discord
+  # ====================================
+  - id: enable_discord
+    target:
+      type: environment
+      name: ENABLE_DISCORD
+      service: openzeppelin-monitor
+    title: Enable Discord Notifications
+    description: Enable notifications via Discord webhooks
+    enum:
+      - "true"
+      - "false"
+    default: "false"
+
+  - id: discord_webhook_url
+    target:
+      type: environment
+      name: DISCORD_WEBHOOK_URL
+      service: openzeppelin-monitor
+    title: Discord Webhook URL
+    description: >-
+      Discord webhook URL. Get this from your Discord channel settings under "Integrations" > "Webhooks".
+      Example: https://discord.com/api/webhooks/123456789012345678/aBcDeFgHiJkLmNoPqRsTuVwXyZ
+    required: false
+    pattern: "^(https://discord\\.com/api/webhooks/.+)?$"
+    patternErrorMessage: "Must be a valid Discord webhook URL starting with https://discord.com/api/webhooks/"
+
+  # ====================================
+  # Notification Channels - Telegram
+  # ====================================
+  - id: enable_telegram
+    target:
+      type: environment
+      name: ENABLE_TELEGRAM
+      service: openzeppelin-monitor
+    title: Enable Telegram Notifications
+    description: Enable notifications via Telegram bot
+    enum:
+      - "true"
+      - "false"
+    default: "false"
+
+  - id: telegram_bot_token
+    target:
+      type: environment
+      name: TELEGRAM_BOT_TOKEN
+      service: openzeppelin-monitor
+    title: Telegram Bot Token
+    description: >-
+      Telegram bot token from BotFather. Create a bot at @BotFather on Telegram to get this token.
+      Example: 123456789:ABCdefGHIjklMNOpqrsTUVwxyz
+    required: false
+    secret: true
+
+  - id: telegram_chat_id
+    target:
+      type: environment
+      name: TELEGRAM_CHAT_ID
+      service: openzeppelin-monitor
+    title: Telegram Chat ID
+    description: >-
+      Telegram chat ID where notifications will be sent. Use @userinfobot on Telegram to get your chat ID,
+      or use the group chat ID for group notifications.
+      Example: 123456789 or -100123456789 for groups
+    required: false
+
+  # ====================================
+  # Notification Channels - Email
+  # ====================================
+  - id: enable_email
+    target:
+      type: environment
+      name: ENABLE_EMAIL
+      service: openzeppelin-monitor
+    title: Enable Email Notifications
+    description: Enable notifications via SMTP email
+    enum:
+      - "true"
+      - "false"
+    default: "false"
+
+  - id: email_smtp_host
+    target:
+      type: environment
+      name: EMAIL_SMTP_HOST
+      service: openzeppelin-monitor
+    title: SMTP Server Host
+    description: >-
+      SMTP server hostname for sending emails.
+      Examples: smtp.gmail.com, smtp-mail.outlook.com, smtp.sendgrid.net
+    required: false
+
+  - id: email_smtp_port
+    target:
+      type: environment
+      name: EMAIL_SMTP_PORT
+      service: openzeppelin-monitor
+    title: SMTP Server Port
+    description: >-
+      SMTP server port. Common ports: 587 (TLS), 465 (SSL), 25 (unencrypted)
+    default: "587"
+    required: false
+    pattern: "^[0-9]+$"
+    patternErrorMessage: "Must be a valid port number"
+
+  - id: email_smtp_username
+    target:
+      type: environment
+      name: EMAIL_SMTP_USERNAME
+      service: openzeppelin-monitor
+    title: SMTP Username
+    description: >-
+      SMTP authentication username (usually your email address)
+    required: false
+
+  - id: email_smtp_password
+    target:
+      type: environment
+      name: EMAIL_SMTP_PASSWORD
+      service: openzeppelin-monitor
+    title: SMTP Password
+    description: >-
+      SMTP authentication password or app-specific password.
+      For Gmail, use an App Password (not your Google account password).
+    required: false
+    secret: true
+
+  - id: email_from
+    target:
+      type: environment
+      name: EMAIL_FROM
+      service: openzeppelin-monitor
+    title: From Email Address
+    description: >-
+      Email address to send notifications from (usually same as SMTP username)
+    required: false
+    pattern: "^([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})?$"
+    patternErrorMessage: "Must be a valid email address"
+
+  - id: email_to
+    target:
+      type: environment
+      name: EMAIL_TO
+      service: openzeppelin-monitor
+    title: To Email Address
+    description: >-
+      Email address to send notifications to
+    required: false
+    pattern: "^([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})?$"
+    patternErrorMessage: "Must be a valid email address"

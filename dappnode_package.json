@@ -1,0 +1,66 @@
+{
+  "name": "openzeppelin-monitor.dnp.dappnode.eth",
+  "version": "0.1.0",
+  "upstreamVersion": "1.1.0",
+  "upstreamRepo": "OpenZeppelin/openzeppelin-monitor",
+  "upstreamArg": "MONITOR_VERSION",
+  "shortDescription": "Blockchain monitoring with real-time alerts",
+  "description": "OpenZeppelin Monitor watches blockchain activities and triggers notifications based on configurable conditions. Monitor smart contract events, track transactions, and receive alerts via Slack, Discord, Telegram, or Email. Integrates with DAppNode Monitoring System (DMS) for metrics visualization.",
+  "type": "service",
+  "chain": "ethereum",
+  "author": "OpenZeppelin <security@openzeppelin.com>",
+  "contributors": [
+    "DAppNode Association"
+  ],
+  "license": "AGPL-3.0",
+  "categories": [
+    "Monitoring",
+    "Developer tools"
+  ],
+  "keywords": [
+    "monitoring",
+    "blockchain",
+    "ethereum",
+    "alerts",
+    "notifications",
+    "openzeppelin"
+  ],
+  "links": {
+    "homepage": "https://github.com/OpenZeppelin/openzeppelin-monitor",
+    "api": "http://openzeppelin-monitor.dappnode:8081/metrics"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dappnode/DAppNodePackage-openzeppelin-monitor"
+  },
+  "bugs": {
+    "url": "https://github.com/dappnode/DAppNodePackage-openzeppelin-monitor/issues"
+  },
+  "architectures": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "requirements": {
+    "minimumDappnodeVersion": "0.2.80"
+  },
+  "backup": [
+    {
+      "name": "monitor_data",
+      "path": "/app/data"
+    },
+    {
+      "name": "monitor_config",
+      "path": "/app/config"
+    }
+  ],
+  "exposable": [
+    {
+      "name": "Metrics Endpoint",
+      "description": "Prometheus metrics endpoint (scraped by DMS)",
+      "port": 8081
+    }
+  ],
+  "warnings": {
+    "onInstall": "This package will auto-discover your DAppNode execution client. Ensure you have an Ethereum Mainnet execution client (Geth, Erigon, Nethermind, or Besu) running before installation. Install the DMS package to view metrics in Grafana."
+  }
+}

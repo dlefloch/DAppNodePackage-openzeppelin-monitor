@@ -1,0 +1,49 @@
+# DAppNode build artifacts
+build_*
+*.tar.xz
+*.txz
+dappnode_package-*.json
+
+# Node modules
+node_modules/
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local development
+.env
+.env.local
+docker-compose.override.yml
+local-test-data/
+
+# Data directories (for local testing)
+data/
+config/networks/*.json
+config/monitors/*.json
+config/triggers/*.json
+
+# Keep templates
+!config-templates/
+
+# Secrets
+*.key
+*.pem
+secrets/
+
+# Claude Code
+.claude/
+
+# TODO files
+*.TODO

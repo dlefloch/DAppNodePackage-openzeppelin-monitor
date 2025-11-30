@@ -1,0 +1,11 @@
+{
+  "name": "discord_notifications",
+  "trigger_type": "discord",
+  "config": {
+    "webhook_url": "${DISCORD_WEBHOOK_URL}",
+    "message": {
+      "title": "🔔 Monitor Alert",
+      "body": "**Monitor:** {{monitor.name}}\n**Network:** {{network.name}}\n**Transaction:** {{transaction.hash}}\n**Block:** {{block.number}}\n**Timestamp:** {{block.timestamp}}"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+# Local testing docker-compose override
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.local.yml up
+
+version: "3.5"
+
+services:
+  openzeppelin-monitor:
+    # Override build context to use local files
+    build:
+      context: .
+      args:
+        MONITOR_VERSION: "v1.1.0"
+
+    # Use local name instead of DAppNode DNS
+    container_name: openzeppelin-monitor-local
+
+    # Override network - use bridge network for local testing
+    networks:
+      - default
+
+    # Map volumes to local directories for inspection
+    volumes:
+      - ./local-test-data/data:/app/data
+      - ./local-test-data/config:/app/config
+      - ./local-test-data/logs:/app/logs
+
+    # Expose metrics port to host (using 8082 locally to avoid conflicts)
+    ports:
+      - "8082:8081"
+
+    environment:
+      # RPC Configuration - SET YOUR INFURA/ALCHEMY ENDPOINT HERE
+      RPC_ENDPOINT_1: "${RPC_ENDPOINT_1:-https://mainnet.infura.io/v3/YOUR_INFURA_KEY}"
+      RPC_ENDPOINT_2: "${RPC_ENDPOINT_2:-}"
+
+      # Logging
+      RUST_LOG: "${RUST_LOG:-debug}"
+      LOG_MODE: "stdout"
+
+      # Notification Channels - Slack
+      ENABLE_SLACK: "${ENABLE_SLACK:-false}"
+      SLACK_WEBHOOK_URL: "${SLACK_WEBHOOK_URL:-}"
+
+      # Notification Channels - Discord
+      ENABLE_DISCORD: "${ENABLE_DISCORD:-false}"
+      DISCORD_WEBHOOK_URL: "${DISCORD_WEBHOOK_URL:-}"
+
+      # Notification Channels - Telegram
+      ENABLE_TELEGRAM: "${ENABLE_TELEGRAM:-false}"
+      TELEGRAM_BOT_TOKEN: "${TELEGRAM_BOT_TOKEN:-}"
+      TELEGRAM_CHAT_ID: "${TELEGRAM_CHAT_ID:-}"
+
+      # Notification Channels - Email
+      ENABLE_EMAIL: "${ENABLE_EMAIL:-false}"
+      EMAIL_SMTP_HOST: "${EMAIL_SMTP_HOST:-}"
+      EMAIL_SMTP_PORT: "${EMAIL_SMTP_PORT:-587}"
+      EMAIL_SMTP_USERNAME: "${EMAIL_SMTP_USERNAME:-}"
+      EMAIL_SMTP_PASSWORD: "${EMAIL_SMTP_PASSWORD:-}"
+      EMAIL_FROM: "${EMAIL_FROM:-}"
+      EMAIL_TO: "${EMAIL_TO:-}"
+
+# Use local bridge network for local testing
+# Override the external dncore_network from docker-compose.yml
+networks:
+  dncore_network:
+    driver: bridge
+    external: false

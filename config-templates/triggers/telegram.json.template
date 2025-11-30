@@ -1,0 +1,12 @@
+{
+  "name": "telegram_notifications",
+  "trigger_type": "telegram",
+  "config": {
+    "bot_token": "${TELEGRAM_BOT_TOKEN}",
+    "chat_id": "${TELEGRAM_CHAT_ID}",
+    "message": {
+      "title": "🔔 Monitor Alert",
+      "body": "*Monitor:* {{monitor.name}}\n*Network:* {{network.name}}\n*Transaction:* {{transaction.hash}}\n*Block:* {{block.number}}\n*Timestamp:* {{block.timestamp}}"
+    }
+  }
+}

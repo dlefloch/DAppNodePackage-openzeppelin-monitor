@@ -1,0 +1,12 @@
+{
+  "network_type": "EVM",
+  "slug": "ethereum_mainnet",
+  "name": "Ethereum Mainnet",
+  "rpc_urls": ${RPC_URLS_JSON},
+  "chain_id": 1,
+  "block_time_ms": 12000,
+  "confirmation_blocks": 3,
+  "cron_schedule": "*/30 * * * * *",
+  "max_past_blocks": 1000,
+  "store_blocks": true
+}

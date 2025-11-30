@@ -1,0 +1,16 @@
+{
+  "name": "email_notifications",
+  "trigger_type": "email",
+  "config": {
+    "smtp_host": "${EMAIL_SMTP_HOST}",
+    "smtp_port": ${EMAIL_SMTP_PORT},
+    "smtp_username": "${EMAIL_SMTP_USERNAME}",
+    "smtp_password": "${EMAIL_SMTP_PASSWORD}",
+    "from_email": "${EMAIL_FROM}",
+    "to_email": "${EMAIL_TO}",
+    "message": {
+      "subject": "Monitor Alert: {{monitor.name}}",
+      "body": "Monitor: {{monitor.name}}\nNetwork: {{network.name}}\nTransaction: {{transaction.hash}}\nBlock: {{block.number}}\nTimestamp: {{block.timestamp}}"
+    }
+  }
+}
